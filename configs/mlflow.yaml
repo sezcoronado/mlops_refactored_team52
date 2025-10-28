@@ -1,0 +1,5 @@
+
+tracking_uri: http://localhost:5000
+experiment_name: ObesityPredictionV9
+registry_model_name: Obesity_Classifier
+stage: Production

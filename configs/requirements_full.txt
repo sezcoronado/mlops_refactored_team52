@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+mlflow
+dvc
+pandas
+numpy
+matplotlib
+scikit-learn
+xgboost
+seaborn
+plotly
+joblib
+python-dotenv
+imbalanced-learn
+ngrok
+pydantic

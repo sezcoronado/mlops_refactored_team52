@@ -1,0 +1,3 @@
+artifact_uri: ./mlruns
+experiment_id: '0'
+name: ObesityPredictionV9

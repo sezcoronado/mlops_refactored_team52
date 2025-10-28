@@ -1,0 +1,43 @@
+
+stages:
+  prepare:
+    cmd: python src/proyecto/data.py
+    deps:
+      - src/proyecto/data.py
+      - data/obesity_estimation_original.csv
+    outs:
+      - data/processed_data.csv
+  features:
+    cmd: python src/proyecto/features.py
+    deps:
+      - src/proyecto/features.py
+      - data/processed_data.csv
+    outs:
+      - data/features_data.csv
+  verify_eda:
+    cmd: python src/proyecto/verify_eda.py
+    deps:
+      - src/proyecto/verify_eda.py
+      - data/dataset_limpio.csv
+  eda_visuals:
+    cmd: python src/proyecto/eda_visuals.py
+    deps:
+      - src/proyecto/eda_visuals.py
+      - data/processed_data.csv
+    outs:
+      - reports/figures
+  train_all:
+    cmd: python src/proyecto/models_train_all.py
+    deps:
+      - src/proyecto/models_train_all.py
+      - data/features_data.csv
+    outs:
+      - metrics
+      - models
+  inference:
+    cmd: python src/proyecto/inference.py
+    deps:
+      - src/proyecto/inference.py
+      - models/best_model.joblib
+    outs:
+      - reports/inference_predictions.csv
